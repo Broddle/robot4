@@ -230,14 +230,19 @@ function validate(){
  }
 }
 function intro(){showModal('ROBOT LAB · La station orbitale','<p>Le robot doit atteindre la sortie même quand le terrain ou les boutons changent.</p><ol><li>Observe une configuration et construis un programme.</li><li>Utilise « Pas à pas » pour voir ce que le robot détecte.</li><li>Essaie une autre configuration avec le même programme.</li><li>Clique sur « Valider toutes les configurations » pour terminer la mission.</li></ol>','Commencer');}
+function changeConfiguration(action){
+ const count=level().scenarios.length;
+ if(count>1)variant=(variant+1+Math.floor(Math.random()*(count-1)))%count;
+ reset(action+' Configuration '+(variant+1)+' / '+count+'. Le programme est conservé.');
+}
 function wire(){
  $('world0').onclick=()=>loadLevel(0);$('world1').onclick=()=>loadLevel(18);
  $('continueLevel').onclick=()=>loadLevel(idx+1);
  $('variant').onchange=()=>{variant=Number($('variant').value);reset('Nouvelle configuration.');};
- $('shuffle').onclick=()=>{variant=(variant+1+Math.floor(Math.random()*(level().scenarios.length-1)))%level().scenarios.length;reset('Configuration '+(variant+1)+' tirée au hasard.');};
+ $('shuffle').onclick=()=>changeConfiguration('Tirage au hasard.');
  $('showPreview').onchange=()=>draw();$('flatWalls').onchange=()=>draw();
  $('run').onclick=()=>start(true);$('step').onclick=()=>start(false);$('validate').onclick=validate;
- $('reset').onclick=()=>reset();$('clear').onclick=()=>{program=[];reset('Programme effacé.');};
+ $('reset').onclick=()=>changeConfiguration('Robot revenu au départ.');$('clear').onclick=()=>{program=[];reset('Programme effacé.');};
  $('help').onclick=intro;
 }
 const ISO_NS='http://www.w3.org/2000/svg', ISO_W=43, ISO_H=23, ISO_MARGIN=64;
