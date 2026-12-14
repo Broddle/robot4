@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#281d3a">
+<title>ROBOT LAB — Série 4 · La station orbitale</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1021;--surface:#15213a;--surface2:#1e2e4b;--outline:#344766;--text:#eaf2ff;--muted:#afbdd5;--cyan:#64e9dc;--amber:#ffca68;--pink:#ff779c;--blue:#6cafff;--purple:#c6a5ff;--green:#74eb9c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% -20%,#254775 0%,transparent 45%),linear-gradient(135deg,#0b1021,#0e172b);font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:var(--text);min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.38;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}.top{border-bottom:1px solid #334766;background:#0b1427dd;position:sticky;top:0;z-index:30;backdrop-filter:blur(12px)}.top-inner{max-width:1460px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px;flex:1}.brand-icon{font-size:26px;border:1px solid #4c6283;border-radius:13px;padding:7px;background:#203553}.brand strong{font-size:18px;letter-spacing:1px}.brand small{display:block;color:var(--muted);font-size:12px}.world-tabs{display:flex;gap:8px;align-items:center}.tab{border:1px solid #55708d;background:#172d4c;color:#e5f2ff;border-radius:12px;padding:9px 14px;font-weight:750}.tab.active{border-color:var(--cyan);background:#164952;color:#c5fff7}.count{font-size:13px;color:var(--muted)}.layout{max-width:1460px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(340px,1fr) minmax(350px,470px);gap:18px}.panel{background:#14223ae8;border:1px solid #30415e;border-radius:18px;box-shadow:0 12px 35px #01050f55;overflow:hidden}.panel-inner{padding:18px}.mission-head{display:flex;align-items:start;gap:12px;justify-content:space-between}.eyebrow{font-size:12px;letter-spacing:1.7px;text-transform:uppercase;color:var(--cyan);font-weight:850}.mission-title{font-size:clamp(21px,2.2vw,29px);margin:4px 0 7px}.mission-description{color:#d5e0f1;line-height:1.55;font-size:15px;margin:0}.pill{padding:5px 9px;border-radius:99px;background:#253a56;border:1px solid #52708f;font-size:12px;white-space:nowrap}.objectives{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 6px}.objective{font-size:12px;padding:6px 9px;border-radius:8px;background:#223753;color:#e0f2ff}.board-wrap{padding:16px;background:radial-gradient(circle at center,#203758 0,#0b172a 70%);display:flex;justify-content:center;align-items:center;min-height:350px;position:relative;overflow:auto}.board{position:relative;display:grid;grid-template-columns:repeat(var(--cols), minmax(0,1fr));width:min(100%,630px);gap:3px;aspect-ratio:var(--cols)/var(--rows);max-height:540px;user-select:none}.route-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:visible}.route-line{fill:none;stroke:#ffffff;stroke-width:.055;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 2px #001128);opacity:.95}.route-turn{fill:none;stroke:#ffffff;stroke-width:.055;stroke-linecap:round;opacity:.95}.route-action{fill:#142a40;stroke:#fff;stroke-width:.045}.route-error{stroke:#ff5469;stroke-width:.09;stroke-linecap:round}.preview-control{display:flex;align-items:center;gap:9px;margin:12px 0 0;padding:9px 11px;border:1px solid #56708c;border-radius:10px;background:#1b3550;font-size:13px;color:#e4f3ff}.preview-control input{width:17px;height:17px;accent-color:#6ee7b7}.preview-help{color:#b9d0e7;font-size:12px;margin:7px 0 0}.tile{aspect-ratio:1;display:grid;place-items:center;position:relative;border:1px solid #3b5278;border-radius:5px;background:linear-gradient(145deg,#304e68,#203850);font-size:clamp(17px,2.6vw,31px);min-width:0}.tile.wall{background:repeating-linear-gradient(135deg,#3b4658,#3b4658 8px,#2a3649 8px,#2a3649 16px);border-color:#59677d}.tile.goal{background:repeating-linear-gradient(45deg,#206148,#206148 8px,#1e7e5e 8px,#1e7e5e 16px);border-color:#70dca3}.tile.exit{background:#206168;border-color:#66e5df}.tile.switch{background:#53452d;border-color:#b3904e}.tile.switch.done{background:#24664c;border-color:#86e2a1}.tile.door{background:#673e58;border-color:#f187b4}.tile.door.open{background:#25425f;border:1px dashed #8ea6c7}.tile.belt{background:repeating-linear-gradient(0deg,#1c4f70,#1c4f70 7px,#205b7e 7px,#205b7e 14px);border-color:#64b6e9}.tile-label{position:absolute;left:3px;top:1px;color:#b8c9df;font-size:9px;font-weight:800}.robot{z-index:4;display:grid;place-items:center;font-size:clamp(25px,3.4vw,43px);filter:drop-shadow(0 3px 3px #0009);transform:rotate(var(--angle));transition:transform .2s}.crate{filter:drop-shadow(0 2px 2px #0008);font-size:clamp(19px,3vw,34px)}.robot-stack{display:grid;place-items:center;z-index:4}.robot-stack .carrying{font-size:13px;position:absolute;right:0;top:0}.status{padding:13px 17px;border-top:1px solid #334768;background:#0d1a2b;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.status .message{font-size:13px;color:#d8e7fa;flex:1;min-width:200px}.status.good .message{color:#82efbc}.status.bad .message{color:#ffadbc}.stats{display:flex;gap:13px;font-size:12px;color:#b9cae3}.right{display:grid;gap:18px;align-content:start}.section-title{margin:0 0 10px;font-size:18px}.small{font-size:12px;line-height:1.5;color:var(--muted)}.palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.blockbtn{min-height:46px;border-radius:10px;border:1px solid #6890b2;background:#28577b;color:#fff;font-size:13px;font-weight:800;display:flex;gap:5px;align-items:center;justify-content:center;padding:7px}.blockbtn.action{background:#75532c;border-color:#b68b46}.blockbtn.logic{background:#65438a;border-color:#a582db}.blockbtn:hover:not(:disabled){filter:brightness(1.17)}.program{margin-top:11px;background:#0e1930;border:1px solid #375070;padding:10px;border-radius:12px;min-height:120px;max-height:265px;overflow:auto;display:flex;flex-direction:column;gap:5px}.cmd{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:8px;background:#254f72;border-left:4px solid #71bfff;font-size:13px}.cmd.action{background:#69502d;border-color:#ffcc6b}.cmd.logic{background:#554078;border-color:#caacff}.cmd.active{outline:2px solid #4ade80;background:#176b3a!important;border-left-color:#86efac!important;color:#fff;box-shadow:0 0 0 2px #4ade8040,0 0 16px #16a34a55}.cmd.error{outline:2px solid #f87171;background:#922c37!important;border-left-color:#fecaca!important;color:#fff;box-shadow:0 0 0 2px #ef444455,0 0 16px #ef444455}.cmd.active .num,.cmd.error .num{opacity:1;font-weight:900}.cmd .num{opacity:.65;font-size:11px;min-width:22px}.cmd .cmdname{flex:1}.cmd button{border:0;border-radius:5px;background:#ffffff1a;color:white;padding:3px 7px}.empty{color:#9cacc4;font-size:13px;text-align:center;margin:auto;padding:17px 5px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}.primary{background:linear-gradient(130deg,#1d958a,#126a74);border:1px solid #55e8d5;color:#edfffb;font-weight:850}.secondary{background:#233954;border:1px solid #58728f;color:#e6f1ff}.warn{background:#59394b;border:1px solid #c47899;color:#ffe8f0}.btn{padding:10px 13px;border-radius:10px;font-size:13px;font-weight:750}.btn:hover:not(:disabled){filter:brightness(1.12)}.hints details{border:1px solid #435778;border-radius:10px;background:#1d2b47;margin-top:8px;padding:10px 11px}.hints summary{cursor:pointer;font-size:13px;font-weight:750}.hints p{font-size:13px;color:#d0e0f5;line-height:1.55;margin:9px 0 1px}.sidebar{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:18px}.levels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.level-button{border:1px solid #4c6484;background:#24344c;color:#d7e7fc;border-radius:9px;padding:9px 3px;font-size:12px;font-weight:800}.level-button.current{border-color:var(--cyan);background:#205d62}.level-button.complete{border-color:#5aa976;color:#acffd0}.level-button:disabled{opacity:.45}.instruction-list{padding-left:19px;font-size:13px;color:#d1e0f5;line-height:1.65}.label{font-size:12px;color:var(--muted);font-weight:700}.footer{padding:12px 20px 24px;text-align:center;color:#96aaca;font-size:12px}.modal-backdrop{position:fixed;inset:0;background:#030714c9;display:grid;place-items:center;z-index:100;padding:14px}.modal{width:min(530px,100%);border:1px solid #6b86a6;background:#172540;border-radius:18px;padding:24px;box-shadow:0 20px 80px #000b}.modal h2{margin-top:0}.modal p{line-height:1.6;color:#d7e5fa}.modal .btn{margin-right:8px}.hidden{display:none!important}.badge{color:#a6f6dc}.progressbar{height:8px;border-radius:99px;background:#253955;overflow:hidden;max-width:210px;flex:1}.progressbar i{display:block;height:100%;background:#49d1bf;transition:width .2s}.kbd{display:inline-block;border:1px solid #5b718a;border-radius:4px;padding:1px 5px;font-size:11px;background:#1c2d43}select{color:#fff;background:#293c59;border:1px solid #748eaa;padding:9px;border-radius:9px}.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:#bdd0e5;margin-top:12px}.legend span{padding:5px 7px;background:#243551;border-radius:6px}.world-name{font-weight:800;font-size:13px;color:var(--amber)}.intro-steps{background:#101d34;border-radius:12px;padding:12px 14px;margin:12px 0}.quality{border:1px solid #426080;border-radius:9px;padding:9px;color:#cce3f8;font-size:12px;margin-top:9px}.quality strong{color:var(--amber)}@media(max-width:990px){.layout{grid-template-columns:1fr}.sidebar{grid-column:auto;grid-template-columns:1fr 1fr}.board{width:min(100%,650px)}.tile{font-size:24px}}@media(max-width:620px){.layout{padding:10px;gap:10px}.panel-inner{padding:13px}.sidebar{grid-template-columns:1fr}.top-inner{padding:10px}.levels{grid-template-columns:repeat(6,minmax(0,1fr))}.board-wrap{padding:6px;min-height:260px}.tile{font-size:19px}.mission-title{font-size:21px}.palette{grid-template-columns:repeat(2,1fr)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+.board.isometric-board{display:block!important;aspect-ratio:auto!important;width:100%!important;max-width:780px!important;max-height:none!important;overflow:visible!important;min-height:0!important}.iso-scene{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 14px 18px #0007)}.board-wrap{overflow:hidden!important;padding:8px!important;min-height:290px!important;align-items:center}.iso-scene text{user-select:none;pointer-events:none}@media(max-width:620px){.board-wrap{min-height:240px!important}}
+/* Station orbitale */
+:root{--bg:#181225;--surface:#2d2141;--surface2:#473455;--outline:#756294;--text:#f7efff;--muted:#ded0ec;--cyan:#e5b6ff;--green:#77ed9c}
+body{background:radial-gradient(ellipse at 82% -18%,#634095,transparent 58%),linear-gradient(135deg,#181225,#29203d)}
+.top,.panel,.modal,.status{background:#281d3a;border-color:#756294}
+.board-wrap{background:radial-gradient(ellipse,#45365d,#1d142e 74%)}
+.tab,.pill,.objective,.legend span,.level-button,.preview-control,.quality,.hints details,.secondary,select{background:#423153;border-color:#8571a3;color:#f7efff}
+.tab.active,.level-button.current,.primary{background:#7047a0;border-color:#d6aafb;color:white}
+.blockbtn,.cmd{background:#4b3965;border-color:#a48ac9;color:white}
+.blockbtn.logic,.cmd.logic{background:#634473;border-color:#c49cda}
+.program,.intro-steps{background:#221931;border-color:#756294}
+.cmd.active{background:#205839;border-color:#73eda3;color:#f2fff6}.cmd.error{background:#831d30;border-color:#ff8292}
+.level-button.complete{border-color:#77ed9c;color:#b1ffca}
+.scenarios{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.scenarios select{padding:7px;border-radius:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><div class="brand"><span class="brand-icon" aria-hidden="true">🤖</span><div><strong>ROBOT LAB</strong><small>Série 4 · La station orbitale</small></div></div><div class="world-tabs"><button type="button" class="tab active" id="world0">Zone d’essai</button><button type="button" class="tab" id="world1">Centre de contrôle</button></div><div class="count" id="totalProgress">Niveau 1 / 36</div></div></header>
+<main class="layout">
+<section class="panel" aria-label="Terrain de jeu"><div class="panel-inner"><div class="mission-head"><div><div class="eyebrow" id="chapterLabel">MONDE 1 · FORMATION</div><h1 class="mission-title" id="missionTitle">Chargement…</h1></div><span class="pill" id="levelTag">01/36</span></div><p class="mission-description" id="missionDesc"></p><div class="objectives" id="objectives"></div></div><div class="board-wrap"><div class="board" id="board" role="img" aria-label="Carte de la mission"></div></div><div class="status" id="status"><span class="message" role="status" aria-live="polite" id="message">Prépare ton programme.</span><div class="stats"><span id="stepsStat">Actions : 0</span><span id="facingStat">Orientation</span><span id="energyStat"></span><span id="sensor"></span></div></div><div class="panel-inner"><div class="legend"><span>Bouton rouge ou vert</span><span>Porte ouverte ou fermée</span><span>Sortie</span></div></div></section>
+<div class="right"><section class="panel"><div class="panel-inner"><h2 class="section-title">🧩 Atelier de programmation</h2><p class="small">Clique sur les blocs pour construire ton programme. Le robot suit le même programme dans chaque configuration.</p><div class="scenarios"><label for="variant">Configuration</label><select id="variant"></select><button type="button" class="btn secondary" id="shuffle">Tirer au hasard</button></div><div class="palette" id="palette"></div><label class="preview-control"><input type="checkbox" id="showPreview" checked> 👁️ Prévisualiser le trajet sur le terrain isométrique</label><label class="preview-control"><input type="checkbox" id="flatWalls" checked> 🧱 Murs au sol (vue dégagée)</label><p class="preview-help">Le tracé blanc montre le trajet prévu dans la configuration sélectionnée.</p><div class="program" id="program" aria-label="Programme à exécuter"><p class="empty">Aucune instruction. Choisis un bloc ci-dessus.</p></div><div class="toolbar"><button type="button" class="btn primary" id="run">▶ Exécuter</button><button type="button" class="btn secondary" id="step">⏭ Pas à pas</button><button type="button" class="btn secondary" id="reset">↺ Remettre à zéro</button><button type="button" class="btn warn" id="clear">✕ Effacer le code</button></div><div class="toolbar"><button type="button" class="btn primary" id="validate">Valider toutes les configurations</button></div></div></section><section class="panel"><div class="panel-inner"><h2 class="section-title">💡 Les indices</h2><p class="small">Un indice donne une méthode, jamais le programme complet.</p><div class="hints" id="hints"></div></div></section></div>
+<div class="sidebar"><section class="panel"><div class="panel-inner"><h2 class="section-title">🗺️ Choisir une mission</h2><div class="world-name">ZONE D’ESSAI — niveaux 1 à 18</div><div class="levels" id="levels0"></div><div class="toolbar"><button type="button" class="btn primary" id="continueLevel" disabled>➡ Passer au niveau 2</button></div><div class="world-name" style="margin-top:12px">CENTRE DE CONTRÔLE — niveaux 19 à 36</div><div class="levels" id="levels1"></div><p class="small" style="margin-bottom:0">Tous les niveaux sont accessibles à tout moment. Clique sur un numéro pour choisir librement ta mission.</p></div></section><section class="panel"><div class="panel-inner"><h2 class="section-title">📖 Carnet du programmeur</h2><ol class="instruction-list"><li>Observe le terrain et repère la mission.</li><li>Ajoute des blocs dans l'ordre souhaité.</li><li>Observe le tracé blanc sur la carte : il montre le trajet prévu et les virages avant l'exécution.</li><li>Teste avec <strong>Exécuter</strong> ou <strong>Pas à pas</strong>.</li><li>En cas d'erreur, corrige ton programme et recommence.</li><li>Valide toutes les configurations avec le même programme.</li></ol><p class="small"><strong>Important :</strong> l’orientation du robot se lit grâce à ses yeux ; un petit point apparaît à l’arrière lorsqu’il tourne le dos. « Avancer » fait avancer dans sa direction actuelle. Appuyer fait passer un bouton de rouge à vert ou de vert à rouge.</p><div class="toolbar"><button type="button" class="btn secondary" id="help">❔ Comment jouer ?</button></div></div></section></div>
+</main><div class="footer">Jeu pédagogique autonome — aucune sauvegarde de progression, aucun cookie, aucune connexion externe. Actualiser la page recommence le parcours.</div>
+<div class="modal-backdrop" id="modal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">Bienvenue au ROBOT LAB !</h2><div id="modalContent"></div><div class="toolbar"><button type="button" class="btn primary" id="modalClose">Commencer</button></div></div></div>
+<script>
+(()=>{
+const levels=[{"world":0,"advanced":false,"map":["###","#E#","#.#","#G#","#B#","#.#","#.#","###"],"start":{"x":1,"y":6,"dir":0},"exit":{"x":1,"y":1},"devices":[{"x":1,"y":4,"group":0,"bit":0}],"gates":[{"x":1,"y":3,"ids":[0]}],"vars":[{"kind":"button","id":0}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1}],"title":"Mission 1"},{"world":0,"advanced":false,"map":["###","#E#","#.#","#G#","#B#","#.#","#.#","#.#","###"],"start":{"x":1,"y":7,"dir":0},"exit":{"x":1,"y":1},"devices":[{"x":1,"y":4,"group":0,"bit":0}],"gates":[{"x":1,"y":3,"ids":[0]}],"vars":[{"kind":"button","id":0}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1}],"title":"Mission 2"},{"world":0,"advanced":false,"map":["###","#E#","#.#","#.#","#G#","#B#","#.#","#.#","#.#","#.#","###"],"start":{"x":1,"y":9,"dir":0},"exit":{"x":1,"y":1},"devices":[{"x":1,"y":5,"group":0,"bit":0}],"gates":[{"x":1,"y":4,"ids":[0]}],"vars":[{"kind":"button","id":0}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1}],"title":"Mission 3"},{"world":0,"advanced":false,"map":["###","#E#","#.#","#.#","#G#","#B#","#.#","#.#","###"],"start":{"x":1,"y":7,"dir":0},"exit":{"x":1,"y":1},"devices":[{"x":1,"y":5,"group":0,"bit":0}],"gates":[{"x":1,"y":4,"ids":[0]}],"vars":[{"kind":"button","id":0}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1}],"title":"Mission 4"},{"world":0,"advanced":false,"map":["###","#E#","#.#","#G#","#B#","#.#","#.#","#.#","#G#","#B#","#.#","#.#","#.#","###"],"start":{"x":1,"y":12,"dir":0},"exit":{"x":1,"y":1},"devices":[{"x":1,"y":9,"group":0,"bit":0},{"x":1,"y":4,"group":1,"bit":1}],"gates":[{"x":1,"y":8,"ids":[0]},{"x":1,"y":3,"ids":[1]}],"vars":[{"kind":"button","id":0},{"kind":"button","id":1}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":3,"target":1}],"title":"Mission 5"},{"world":0,"advanced":false,"map":["###","#E#","#.#","#G#","#B#","#.#","#.#","#.#","#.#","#G#","#B#","#.#","#.#","#.#","#.#","###"],"start":{"x":1,"y":14,"dir":0},"exit":{"x":1,"y":1},"devices":[{"x":1,"y":10,"group":0,"bit":0},{"x":1,"y":4,"group":1,"bit":1}],"gates":[{"x":1,"y":9,"ids":[0]},{"x":1,"y":3,"ids":[1]}],"vars":[{"kind":"button","id":0},{"kind":"button","id":1}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":3,"target":1}],"title":"Mission 6"},{"world":0,"advanced":false,"map":["###","#E#","#.#","#.#","#G#","#B#","#.#","#.#","#G#","#B#","#.#","#.#","###"],"start":{"x":1,"y":11,"dir":0},"exit":{"x":1,"y":1},"devices":[{"x":1,"y":9,"group":0,"bit":0},{"x":1,"y":5,"group":1,"bit":1}],"gates":[{"x":1,"y":8,"ids":[0]},{"x":1,"y":4,"ids":[1]}],"vars":[{"kind":"button","id":0},{"kind":"button","id":1}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":3,"target":1}],"title":"Mission 7"},{"world":0,"advanced":false,"map":["###","#E#","#.#","#.#","#G#","#B#","#.#","#.#","#.#","#G#","#B#","#.#","#.#","#.#","###"],"start":{"x":1,"y":13,"dir":0},"exit":{"x":1,"y":1},"devices":[{"x":1,"y":10,"group":0,"bit":0},{"x":1,"y":5,"group":1,"bit":1}],"gates":[{"x":1,"y":9,"ids":[0]},{"x":1,"y":4,"ids":[1]}],"vars":[{"kind":"button","id":0},{"kind":"button","id":1}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":3,"target":1}],"title":"Mission 8"},{"world":0,"advanced":false,"map":["#####","##E##","#...#","#.#.#","#.#.#","#.#.#","#.#.#","#...#","##.##","##.##","##.##","#####"],"start":{"x":2,"y":10,"dir":0},"exit":{"x":2,"y":1},"devices":[],"gates":[],"vars":[{"kind":"fork","left":{"x":1,"y":7},"right":{"x":3,"y":7}}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1}],"title":"Mission 9"},{"world":0,"advanced":false,"map":["#######","###E###","#.....#","#.###.#","#.###.#","#.....#","###.###","#######"],"start":{"x":3,"y":6,"dir":0},"exit":{"x":3,"y":1},"devices":[],"gates":[],"vars":[{"kind":"fork","left":{"x":2,"y":5},"right":{"x":4,"y":5}}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1}],"title":"Mission 10"},{"world":0,"advanced":false,"map":["#####","##E##","##.##","#...#","#.#.#","#.#.#","#.#.#","#...#","##.##","##.##","#####"],"start":{"x":2,"y":9,"dir":0},"exit":{"x":2,"y":1},"devices":[],"gates":[],"vars":[{"kind":"fork","left":{"x":1,"y":7},"right":{"x":3,"y":7}}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1}],"title":"Mission 11"},{"world":0,"advanced":false,"map":["#######","###E###","###.###","#.....#","#.###.#","#.###.#","#.###.#","#.###.#","#.....#","###.###","###.###","###.###","#######"],"start":{"x":3,"y":11,"dir":0},"exit":{"x":3,"y":1},"devices":[],"gates":[],"vars":[{"kind":"fork","left":{"x":2,"y":8},"right":{"x":4,"y":8}}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1}],"title":"Mission 12"},{"world":0,"advanced":false,"map":["#######","###E###","#.....#","#.###.#","#.###.#","#.....#","##...##","##.#.##","##.#.##","##...##","###.###","#######"],"start":{"x":3,"y":10,"dir":0},"exit":{"x":3,"y":1},"devices":[],"gates":[],"vars":[{"kind":"fork","left":{"x":2,"y":9},"right":{"x":4,"y":9}},{"kind":"fork","left":{"x":2,"y":5},"right":{"x":4,"y":5}}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":3,"target":1}],"title":"Mission 13"},{"world":0,"advanced":false,"map":["#######","###E###","##...##","##.#.##","##.#.##","##...##","#.....#","#.###.#","#.###.#","#.###.#","#.....#","###.###","###.###","#######"],"start":{"x":3,"y":12,"dir":0},"exit":{"x":3,"y":1},"devices":[],"gates":[],"vars":[{"kind":"fork","left":{"x":2,"y":10},"right":{"x":4,"y":10}},{"kind":"fork","left":{"x":2,"y":5},"right":{"x":4,"y":5}}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":3,"target":1}],"title":"Mission 14"},{"world":0,"advanced":false,"map":["#######","###E###","###.###","#.....#","#.###.#","#.###.#","#.....#","##...##","##.#.##","##.#.##","##.#.##","##.#.##","##...##","###.###","###.###","###.###","#######"],"start":{"x":3,"y":15,"dir":0},"exit":{"x":3,"y":1},"devices":[],"gates":[],"vars":[{"kind":"fork","left":{"x":2,"y":12},"right":{"x":4,"y":12}},{"kind":"fork","left":{"x":2,"y":6},"right":{"x":4,"y":6}}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":3,"target":1}],"title":"Mission 15"},{"world":0,"advanced":false,"map":["#######","###E###","###.###","##...##","##.#.##","##.#.##","##...##","#.....#","#.###.#","#.###.#","#.....#","###.###","#######"],"start":{"x":3,"y":11,"dir":0},"exit":{"x":3,"y":1},"devices":[],"gates":[],"vars":[{"kind":"fork","left":{"x":2,"y":10},"right":{"x":4,"y":10}},{"kind":"fork","left":{"x":2,"y":6},"right":{"x":4,"y":6}}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":3,"target":1}],"title":"Mission 16"},{"world":0,"advanced":false,"map":["#####","##E##","#...#","#.#.#","#G#G#","#B#B#","#...#","##.##","##.##","#####"],"start":{"x":2,"y":8,"dir":0},"exit":{"x":2,"y":1},"devices":[{"x":1,"y":5,"group":0,"bit":1,"branchBit":0,"side":-1},{"x":3,"y":5,"group":1,"bit":2,"branchBit":0,"side":1}],"gates":[{"x":1,"y":4,"ids":[0]},{"x":3,"y":4,"ids":[1]}],"vars":[{"kind":"fork","left":{"x":1,"y":6},"right":{"x":3,"y":6}},{"kind":"button","id":0},{"kind":"button","id":1}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":5,"target":1}],"title":"Mission 17"},{"world":0,"advanced":false,"map":["#######","###E###","#.....#","#.###.#","#.###.#","#G###G#","#B###B#","#.....#","###.###","###.###","###.###","#######"],"start":{"x":3,"y":10,"dir":0},"exit":{"x":3,"y":1},"devices":[{"x":1,"y":6,"group":0,"bit":1,"branchBit":0,"side":-1},{"x":5,"y":6,"group":1,"bit":2,"branchBit":0,"side":1}],"gates":[{"x":1,"y":5,"ids":[0]},{"x":5,"y":5,"ids":[1]}],"vars":[{"kind":"fork","left":{"x":2,"y":7},"right":{"x":4,"y":7}},{"kind":"button","id":0},{"kind":"button","id":1}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":5,"target":1}],"title":"Mission 18"},{"world":1,"advanced":false,"map":["#####","##E##","##.##","#...#","#G#G#","#B#B#","#...#","##.##","#####"],"start":{"x":2,"y":7,"dir":0},"exit":{"x":2,"y":1},"devices":[{"x":1,"y":5,"group":0,"bit":1,"branchBit":0,"side":-1},{"x":3,"y":5,"group":1,"bit":2,"branchBit":0,"side":1}],"gates":[{"x":1,"y":4,"ids":[0]},{"x":3,"y":4,"ids":[1]}],"vars":[{"kind":"fork","left":{"x":1,"y":6},"right":{"x":3,"y":6}},{"kind":"button","id":0},{"kind":"button","id":1}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":5,"target":1}],"title":"Mission 19"},{"world":1,"advanced":false,"map":["#######","###E###","###.###","#.....#","#.###.#","#G###G#","#B###B#","#.....#","###.###","###.###","#######"],"start":{"x":3,"y":9,"dir":0},"exit":{"x":3,"y":1},"devices":[{"x":1,"y":6,"group":0,"bit":1,"branchBit":0,"side":-1},{"x":5,"y":6,"group":1,"bit":2,"branchBit":0,"side":1}],"gates":[{"x":1,"y":5,"ids":[0]},{"x":5,"y":5,"ids":[1]}],"vars":[{"kind":"fork","left":{"x":2,"y":7},"right":{"x":4,"y":7}},{"kind":"button","id":0},{"kind":"button","id":1}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":5,"target":1}],"title":"Mission 20"},{"world":1,"advanced":false,"map":["#####","##E##","##.##","##G##","##B##","##.##","#...#","#.#.#","#.#.#","#G#G#","#B#B#","#...#","##.##","##.##","##.##","#####"],"start":{"x":2,"y":14,"dir":0},"exit":{"x":2,"y":1},"devices":[{"x":1,"y":10,"group":0,"bit":1,"branchBit":0,"side":-1},{"x":3,"y":10,"group":1,"bit":2,"branchBit":0,"side":1},{"x":2,"y":4,"group":2,"bit":3}],"gates":[{"x":1,"y":9,"ids":[0]},{"x":3,"y":9,"ids":[1]},{"x":2,"y":3,"ids":[2]}],"vars":[{"kind":"fork","left":{"x":1,"y":11},"right":{"x":3,"y":11}},{"kind":"button","id":0},{"kind":"button","id":1},{"kind":"button","id":2}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":5,"target":1},{"mask":8,"target":1},{"mask":9,"target":1},{"mask":10,"target":1},{"mask":13,"target":1}],"title":"Mission 21"},{"world":1,"advanced":false,"map":["#######","###E###","###.###","###G###","###B###","###.###","#.....#","#G###G#","#B###B#","#.....#","###.###","#######"],"start":{"x":3,"y":10,"dir":0},"exit":{"x":3,"y":1},"devices":[{"x":1,"y":8,"group":0,"bit":1,"branchBit":0,"side":-1},{"x":5,"y":8,"group":1,"bit":2,"branchBit":0,"side":1},{"x":3,"y":4,"group":2,"bit":3}],"gates":[{"x":1,"y":7,"ids":[0]},{"x":5,"y":7,"ids":[1]},{"x":3,"y":3,"ids":[2]}],"vars":[{"kind":"fork","left":{"x":2,"y":9},"right":{"x":4,"y":9}},{"kind":"button","id":0},{"kind":"button","id":1},{"kind":"button","id":2}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":5,"target":1},{"mask":8,"target":1},{"mask":9,"target":1},{"mask":10,"target":1},{"mask":13,"target":1}],"title":"Mission 22"},{"world":1,"advanced":false,"map":["#####","##E##","##.##","##.##","##G##","##B##","##.##","#...#","#.#.#","#G#G#","#B#B#","#...#","##.##","##.##","#####"],"start":{"x":2,"y":13,"dir":0},"exit":{"x":2,"y":1},"devices":[{"x":1,"y":10,"group":0,"bit":1,"branchBit":0,"side":-1},{"x":3,"y":10,"group":1,"bit":2,"branchBit":0,"side":1},{"x":2,"y":5,"group":2,"bit":3}],"gates":[{"x":1,"y":9,"ids":[0]},{"x":3,"y":9,"ids":[1]},{"x":2,"y":4,"ids":[2]}],"vars":[{"kind":"fork","left":{"x":1,"y":11},"right":{"x":3,"y":11}},{"kind":"button","id":0},{"kind":"button","id":1},{"kind":"button","id":2}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":5,"target":1},{"mask":8,"target":1},{"mask":9,"target":1},{"mask":10,"target":1},{"mask":13,"target":1}],"title":"Mission 23"},{"world":1,"advanced":false,"map":["#######","###E###","###.###","###.###","###G###","###B###","###.###","#.....#","#.###.#","#.###.#","#G###G#","#B###B#","#.....#","###.###","###.###","###.###","#######"],"start":{"x":3,"y":15,"dir":0},"exit":{"x":3,"y":1},"devices":[{"x":1,"y":11,"group":0,"bit":1,"branchBit":0,"side":-1},{"x":5,"y":11,"group":1,"bit":2,"branchBit":0,"side":1},{"x":3,"y":5,"group":2,"bit":3}],"gates":[{"x":1,"y":10,"ids":[0]},{"x":5,"y":10,"ids":[1]},{"x":3,"y":4,"ids":[2]}],"vars":[{"kind":"fork","left":{"x":2,"y":12},"right":{"x":4,"y":12}},{"kind":"button","id":0},{"kind":"button","id":1},{"kind":"button","id":2}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":5,"target":1},{"mask":8,"target":1},{"mask":9,"target":1},{"mask":10,"target":1},{"mask":13,"target":1}],"title":"Mission 24"},{"world":1,"advanced":false,"map":["###","#E#","#.#","#G#","#B#","#B#","#.#","#.#","###"],"start":{"x":1,"y":7,"dir":0},"exit":{"x":1,"y":1},"devices":[{"x":1,"y":5,"group":0,"bit":0},{"x":1,"y":4,"group":0,"bit":1}],"gates":[{"x":1,"y":3,"ids":[0,1]}],"vars":[{"kind":"button","id":0},{"kind":"button","id":1}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":3,"target":1}],"title":"Mission 25"},{"world":1,"advanced":false,"map":["###","#E#","#.#","#G#","#B#","#B#","#B#","#.#","#.#","#.#","###"],"start":{"x":1,"y":9,"dir":0},"exit":{"x":1,"y":1},"devices":[{"x":1,"y":6,"group":0,"bit":0},{"x":1,"y":5,"group":0,"bit":1},{"x":1,"y":4,"group":0,"bit":2}],"gates":[{"x":1,"y":3,"ids":[0,1,2]}],"vars":[{"kind":"button","id":0},{"kind":"button","id":1},{"kind":"button","id":2}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":3,"target":1},{"mask":4,"target":1},{"mask":5,"target":1},{"mask":6,"target":1},{"mask":7,"target":1}],"title":"Mission 26"},{"world":1,"advanced":false,"map":["###","#E#","#.#","#.#","#G#","#B#","#B#","#.#","#.#","#.#","#.#","###"],"start":{"x":1,"y":10,"dir":0},"exit":{"x":1,"y":1},"devices":[{"x":1,"y":6,"group":0,"bit":0},{"x":1,"y":5,"group":0,"bit":1}],"gates":[{"x":1,"y":4,"ids":[0,1]}],"vars":[{"kind":"button","id":0},{"kind":"button","id":1}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":3,"target":1}],"title":"Mission 27"},{"world":1,"advanced":false,"map":["###","#E#","#.#","#.#","#G#","#B#","#B#","#B#","#.#","#.#","###"],"start":{"x":1,"y":9,"dir":0},"exit":{"x":1,"y":1},"devices":[{"x":1,"y":7,"group":0,"bit":0},{"x":1,"y":6,"group":0,"bit":1},{"x":1,"y":5,"group":0,"bit":2}],"gates":[{"x":1,"y":4,"ids":[0,1,2]}],"vars":[{"kind":"button","id":0},{"kind":"button","id":1},{"kind":"button","id":2}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":3,"target":1},{"mask":4,"target":1},{"mask":5,"target":1},{"mask":6,"target":1},{"mask":7,"target":1}],"title":"Mission 28"},{"world":1,"advanced":false,"map":["#####","##E##","#...#","#.#.#","#.#.#","#...#","##.##","##G##","##B##","##B##","##.##","##.##","##.##","#####"],"start":{"x":2,"y":12,"dir":0},"exit":{"x":2,"y":1},"devices":[{"x":2,"y":9,"group":0,"bit":0},{"x":2,"y":8,"group":0,"bit":1}],"gates":[{"x":2,"y":7,"ids":[0,1]}],"vars":[{"kind":"button","id":0},{"kind":"button","id":1},{"kind":"fork","left":{"x":1,"y":5},"right":{"x":3,"y":5}}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":3,"target":1},{"mask":4,"target":1},{"mask":5,"target":1},{"mask":6,"target":1},{"mask":7,"target":1}],"title":"Mission 29"},{"world":1,"advanced":false,"map":["#######","###E###","#.....#","#.###.#","#.###.#","#.....#","###.###","###G###","###B###","###B###","###B###","###.###","###.###","###.###","###.###","#######"],"start":{"x":3,"y":14,"dir":0},"exit":{"x":3,"y":1},"devices":[{"x":3,"y":10,"group":0,"bit":0},{"x":3,"y":9,"group":0,"bit":1},{"x":3,"y":8,"group":0,"bit":2}],"gates":[{"x":3,"y":7,"ids":[0,1,2]}],"vars":[{"kind":"button","id":0},{"kind":"button","id":1},{"kind":"button","id":2},{"kind":"fork","left":{"x":2,"y":5},"right":{"x":4,"y":5}}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":3,"target":1},{"mask":4,"target":1},{"mask":5,"target":1},{"mask":6,"target":1},{"mask":7,"target":1},{"mask":8,"target":1},{"mask":9,"target":1},{"mask":10,"target":1},{"mask":11,"target":1},{"mask":12,"target":1},{"mask":13,"target":1},{"mask":14,"target":1},{"mask":15,"target":1}],"title":"Mission 30"},{"world":1,"advanced":false,"map":["#####","##E##","##.##","#...#","#.#.#","#.#.#","#...#","##.##","##G##","##B##","##B##","##.##","##.##","#####"],"start":{"x":2,"y":12,"dir":0},"exit":{"x":2,"y":1},"devices":[{"x":2,"y":10,"group":0,"bit":0},{"x":2,"y":9,"group":0,"bit":1}],"gates":[{"x":2,"y":8,"ids":[0,1]}],"vars":[{"kind":"button","id":0},{"kind":"button","id":1},{"kind":"fork","left":{"x":1,"y":6},"right":{"x":3,"y":6}}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":3,"target":1},{"mask":4,"target":1},{"mask":5,"target":1},{"mask":6,"target":1},{"mask":7,"target":1}],"title":"Mission 31"},{"world":1,"advanced":false,"map":["#######","###E###","###.###","#.....#","#.###.#","#.###.#","#.....#","###.###","###G###","###B###","###B###","###B###","###.###","###.###","###.###","#######"],"start":{"x":3,"y":14,"dir":0},"exit":{"x":3,"y":1},"devices":[{"x":3,"y":11,"group":0,"bit":0},{"x":3,"y":10,"group":0,"bit":1},{"x":3,"y":9,"group":0,"bit":2}],"gates":[{"x":3,"y":8,"ids":[0,1,2]}],"vars":[{"kind":"button","id":0},{"kind":"button","id":1},{"kind":"button","id":2},{"kind":"fork","left":{"x":2,"y":6},"right":{"x":4,"y":6}}],"scenarios":[{"mask":0,"target":1},{"mask":1,"target":1},{"mask":2,"target":1},{"mask":3,"target":1},{"mask":4,"target":1},{"mask":5,"target":1},{"mask":6,"target":1},{"mask":7,"target":1},{"mask":8,"target":1},{"mask":9,"target":1},{"mask":10,"target":1},{"mask":11,"target":1},{"mask":12,"target":1},{"mask":13,"target":1},{"mask":14,"target":1},{"mask":15,"target":1}],"title":"Mission 32"},{"world":1,"advanced":true,"map":["#####","##E##","##.##","##G##","##B##","##B##","##.##","#...#","#.#.#","#.#.#","#G#G#","#B#B#","#...#","##.##","##.##","##.##","#####"],"start":{"x":2,"y":15,"dir":0},"exit":{"x":2,"y":1},"devices":[{"x":1,"y":11,"group":0,"bit":1,"branchBit":0,"side":-1},{"x":3,"y":11,"group":1,"bit":2,"branchBit":0,"side":1},{"x":2,"y":5,"group":2,"bit":3},{"x":2,"y":4,"group":2,"bit":4}],"gates":[{"x":1,"y":10,"ids":[0]},{"x":3,"y":10,"ids":[1]},{"x":2,"y":3,"ids":[2,3]}],"vars":[{"kind":"fork","left":{"x":1,"y":12},"right":{"x":3,"y":12}},{"kind":"button","id":0},{"kind":"button","id":1},{"kind":"button","id":2},{"kind":"button","id":3}],"scenarios":[{"mask":0,"target":1},{"mask":0,"target":0},{"mask":1,"target":1},{"mask":1,"target":0},{"mask":2,"target":1},{"mask":2,"target":0},{"mask":5,"target":1},{"mask":5,"target":0},{"mask":8,"target":1},{"mask":8,"target":0},{"mask":9,"target":1},{"mask":9,"target":0},{"mask":10,"target":1},{"mask":10,"target":0},{"mask":13,"target":1},{"mask":13,"target":0},{"mask":16,"target":1},{"mask":16,"target":0},{"mask":17,"target":1},{"mask":17,"target":0},{"mask":18,"target":1},{"mask":18,"target":0},{"mask":21,"target":1},{"mask":21,"target":0},{"mask":24,"target":1},{"mask":24,"target":0},{"mask":25,"target":1},{"mask":25,"target":0},{"mask":26,"target":1},{"mask":26,"target":0},{"mask":29,"target":1},{"mask":29,"target":0}],"title":"Mission 33"},{"world":1,"advanced":true,"map":["#######","###E###","###.###","###G###","###B###","###B###","###.###","#.....#","#G###G#","#B###B#","#.....#","###.###","#######"],"start":{"x":3,"y":11,"dir":0},"exit":{"x":3,"y":1},"devices":[{"x":1,"y":9,"group":0,"bit":1,"branchBit":0,"side":-1},{"x":5,"y":9,"group":1,"bit":2,"branchBit":0,"side":1},{"x":3,"y":5,"group":2,"bit":3},{"x":3,"y":4,"group":2,"bit":4}],"gates":[{"x":1,"y":8,"ids":[0]},{"x":5,"y":8,"ids":[1]},{"x":3,"y":3,"ids":[2,3]}],"vars":[{"kind":"fork","left":{"x":2,"y":10},"right":{"x":4,"y":10}},{"kind":"button","id":0},{"kind":"button","id":1},{"kind":"button","id":2},{"kind":"button","id":3}],"scenarios":[{"mask":0,"target":1},{"mask":0,"target":0},{"mask":1,"target":1},{"mask":1,"target":0},{"mask":2,"target":1},{"mask":2,"target":0},{"mask":5,"target":1},{"mask":5,"target":0},{"mask":8,"target":1},{"mask":8,"target":0},{"mask":9,"target":1},{"mask":9,"target":0},{"mask":10,"target":1},{"mask":10,"target":0},{"mask":13,"target":1},{"mask":13,"target":0},{"mask":16,"target":1},{"mask":16,"target":0},{"mask":17,"target":1},{"mask":17,"target":0},{"mask":18,"target":1},{"mask":18,"target":0},{"mask":21,"target":1},{"mask":21,"target":0},{"mask":24,"target":1},{"mask":24,"target":0},{"mask":25,"target":1},{"mask":25,"target":0},{"mask":26,"target":1},{"mask":26,"target":0},{"mask":29,"target":1},{"mask":29,"target":0}],"title":"Mission 34"},{"world":1,"advanced":true,"map":["#####","##E##","##.##","##.##","##G##","##B##","##B##","##.##","#...#","#.#.#","#G#G#","#B#B#","#...#","##.##","##.##","#####"],"start":{"x":2,"y":14,"dir":0},"exit":{"x":2,"y":1},"devices":[{"x":1,"y":11,"group":0,"bit":1,"branchBit":0,"side":-1},{"x":3,"y":11,"group":1,"bit":2,"branchBit":0,"side":1},{"x":2,"y":6,"group":2,"bit":3},{"x":2,"y":5,"group":2,"bit":4}],"gates":[{"x":1,"y":10,"ids":[0]},{"x":3,"y":10,"ids":[1]},{"x":2,"y":4,"ids":[2,3]}],"vars":[{"kind":"fork","left":{"x":1,"y":12},"right":{"x":3,"y":12}},{"kind":"button","id":0},{"kind":"button","id":1},{"kind":"button","id":2},{"kind":"button","id":3}],"scenarios":[{"mask":0,"target":1},{"mask":0,"target":0},{"mask":1,"target":1},{"mask":1,"target":0},{"mask":2,"target":1},{"mask":2,"target":0},{"mask":5,"target":1},{"mask":5,"target":0},{"mask":8,"target":1},{"mask":8,"target":0},{"mask":9,"target":1},{"mask":9,"target":0},{"mask":10,"target":1},{"mask":10,"target":0},{"mask":13,"target":1},{"mask":13,"target":0},{"mask":16,"target":1},{"mask":16,"target":0},{"mask":17,"target":1},{"mask":17,"target":0},{"mask":18,"target":1},{"mask":18,"target":0},{"mask":21,"target":1},{"mask":21,"target":0},{"mask":24,"target":1},{"mask":24,"target":0},{"mask":25,"target":1},{"mask":25,"target":0},{"mask":26,"target":1},{"mask":26,"target":0},{"mask":29,"target":1},{"mask":29,"target":0}],"title":"Mission 35"},{"world":1,"advanced":true,"map":["#######","###E###","###.###","###.###","###G###","###B###","###B###","###.###","#.....#","#.###.#","#.###.#","#G###G#","#B###B#","#.....#","###.###","###.###","###.###","#######"],"start":{"x":3,"y":16,"dir":0},"exit":{"x":3,"y":1},"devices":[{"x":1,"y":12,"group":0,"bit":1,"branchBit":0,"side":-1},{"x":5,"y":12,"group":1,"bit":2,"branchBit":0,"side":1},{"x":3,"y":6,"group":2,"bit":3},{"x":3,"y":5,"group":2,"bit":4}],"gates":[{"x":1,"y":11,"ids":[0]},{"x":5,"y":11,"ids":[1]},{"x":3,"y":4,"ids":[2,3]}],"vars":[{"kind":"fork","left":{"x":2,"y":13},"right":{"x":4,"y":13}},{"kind":"button","id":0},{"kind":"button","id":1},{"kind":"button","id":2},{"kind":"button","id":3}],"scenarios":[{"mask":0,"target":1},{"mask":0,"target":0},{"mask":1,"target":1},{"mask":1,"target":0},{"mask":2,"target":1},{"mask":2,"target":0},{"mask":5,"target":1},{"mask":5,"target":0},{"mask":8,"target":1},{"mask":8,"target":0},{"mask":9,"target":1},{"mask":9,"target":0},{"mask":10,"target":1},{"mask":10,"target":0},{"mask":13,"target":1},{"mask":13,"target":0},{"mask":16,"target":1},{"mask":16,"target":0},{"mask":17,"target":1},{"mask":17,"target":0},{"mask":18,"target":1},{"mask":18,"target":0},{"mask":21,"target":1},{"mask":21,"target":0},{"mask":24,"target":1},{"mask":24,"target":0},{"mask":25,"target":1},{"mask":25,"target":0},{"mask":26,"target":1},{"mask":26,"target":0},{"mask":29,"target":1},{"mask":29,"target":0}],"title":"Mission 36"}];
+
+const DIRS=[[0,-1],[1,0],[0,1],[-1,0]], DIRN=['Nord','Est','Sud','Ouest'];
+const names={F:'Avancer',L:'Tourner à gauche',R:'Tourner à droite',P:'Appuyer',IF_RED:'Si le bouton est rouge',IF_LEFT:'Si le passage est libre à gauche',IF_FIX:'Si le bouton diffère du voyant',ELSE:'Sinon',REPEAT:'Répéter 2 fois',END:'Fin du bloc'};
+const isIf=c=>c.startsWith('IF_');
+const at=(p,x,y)=>p.x===x&&p.y===y;
+function initial(l,v){
+ const closed=l.vars.flatMap((f,i)=>f.kind==='fork'?[(v.mask>>i)&1?f.left:f.right]:[]);
+ return {...l.start,mask:v.mask,steps:0,pc:0,target:v.target,closed,colors:l.devices.map(d=>(v.mask>>d.bit)&1),loops:[]};
+}
+function tile(l,s,x,y){
+ if(s.closed.some(p=>at(p,x,y)))return '#';
+ return l.map[y]?.[x]||'#';
+}
+function gateOpen(s,g){return g.ids.every(i=>s.colors[i]===s.target);}
+function clear(l,s,x,y){
+ if(tile(l,s,x,y)==='#')return false;
+ const g=l.gates.find(p=>at(p,x,y));
+ return !g||gateOpen(s,g);
+}
+function adjacent(s,d=s.dir){const [dx,dy]=DIRS[d];return {x:s.x+dx,y:s.y+dy};}
+function parse(code){
+ const nodes=code.map(c=>({c})),blocks=[];
+ function error(line,message){const e=new Error(message);e.line=line;throw e;}
+ nodes.forEach((op,i)=>{
+   const {c}=op;
+   if(isIf(c)||c==='REPEAT'){blocks.push(i);return;}
+   if(c==='ELSE'){
+     const start=blocks.at(-1),node=nodes[start];
+     if(!node||!isIf(node.c)||node.otherwise!==undefined)error(i,'Ce « Sinon » doit se trouver dans un bloc « Si ».');
+     node.otherwise=i;
+   }
+   if(c==='END'){
+     const start=blocks.pop(),node=nodes[start];
+     if(!node)error(i,'Cette fin de bloc n’a pas de début.');
+     node.end=i;op.start=start;
+     if(node.otherwise!==undefined)nodes[node.otherwise].end=i;
+   }
+ });
+ if(blocks.length)error(blocks.at(-1),'Ferme ce bloc avec « Fin du bloc ».');
+ return nodes;
+}
+function tick(l,s,ops){
+ const line=s.pc,op=ops[line],{c}=op;
+ const front=adjacent(s),button=l.devices.findIndex(d=>at(d,front.x,front.y));
+ const fail=(msg,cell=front)=>({line,msg,cell,error:true});
+ s.steps++;
+ if(s.steps>600)return fail('Le programme dépasse 600 étapes.',s);
+ s.pc++;
+ if(c==='F'){
+   if(!clear(l,s,front.x,front.y))return fail(tile(l,s,front.x,front.y)==='#'?'Un obstacle bloque le passage.':'La porte est fermée.');
+   Object.assign(s,front);
+ }
+ if(c==='L'||c==='R')s.dir=(s.dir+(c==='L'?3:1))%4;
+ if(c==='P'){
+   if(button<0)return fail('Aucun bouton devant le robot.');
+   s.colors[button]^=1;
+   return {line,msg:'Bouton devenu '+(s.colors[button]?'vert.':'rouge.')};
+ }
+ if(isIf(c)){
+   let yes,observed;
+   if(c==='IF_LEFT'){
+     const left=adjacent(s,(s.dir+3)%4);yes=clear(l,s,left.x,left.y);observed='Passage à gauche '+(yes?'libre':'bloqué');
+   }else{
+     if(button<0)return fail('Aucun bouton devant le robot à observer.');
+     yes=s.colors[button] !== (c==='IF_FIX'?s.target:1);
+     observed='Bouton '+(s.colors[button]?'vert':'rouge');
+     if(c==='IF_FIX')observed+=' · voyant attendu '+(s.target?'vert':'rouge');
+   }
+   if(!yes)s.pc=(op.otherwise??op.end)+1;
+   return {line,msg:observed+' → '+(yes?'condition vraie, bloc exécuté.':op.otherwise!==undefined?'condition fausse, branche « Sinon » exécutée.':'condition fausse, bloc ignoré.')};
+ }
+ if(c==='ELSE'){s.pc=op.end+1;return {line,msg:'Branche « Sinon » ignorée.'};}
+ if(c==='REPEAT'){s.loops.push(2);return {line,msg:'Début de la répétition.'};}
+ if(c==='END'&&ops[op.start].c==='REPEAT'){
+   if(--s.loops[s.loops.length-1]>0)s.pc=op.start+1;
+   else s.loops.pop();
+ }
+ return {line,msg:names[c]};
+}
+function goal(l,s){return at(l.exit,s.x,s.y)&&l.gates.every(g=>{const d=l.devices[g.ids[0]];return d.branchBit!==undefined&&(((s.mask>>d.branchBit)&1)?1:-1)!==d.side||gateOpen(s,g);});}
+function replay(l,variant,ops,onStep){
+ const s=initial(l,variant);
+ let event;
+ while(s.pc<ops.length){
+   const from={x:s.x,y:s.y,dir:s.dir};
+   event=tick(l,s,ops);
+   onStep?.(from,s,event);
+   if(event.error)break;
+ }
+ return {s,event,ok:!event?.error&&goal(l,s)};
+}
+
+let idx=0,variant=0,program=[],state,ops=null,active=-1,error=false,timer=null,playing=false,previewError=null;
+const completed=new Set(), $=id=>document.getElementById(id), level=()=>levels[idx];
+function message(text,type=''){
+ $('status').className='status'+(type?' '+type:'');$('message').textContent=text;
+}
+function renderEditor(){
+ const l=level(),list=$('program'),scroll=list.scrollTop;
+ $('palette').innerHTML='';list.innerHTML='';
+ const addButton=(parent,label,fn,disabled=false,title=label)=>{
+   const b=document.createElement('button');b.type='button';b.textContent=label;b.title=title;b.disabled=disabled;b.onclick=fn;parent.append(b);return b;
+ };
+ const allowed=['F','L','R',...(l.devices.length?['P',l.advanced?'IF_FIX':'IF_RED']:[]),...(l.vars.some(v=>v.kind==='fork')?['IF_LEFT','ELSE']:[]),...(idx>=20?['REPEAT']:[]),'END'];
+ for(const c of allowed)addButton($('palette'),names[c],()=>{
+   if(program.length>=160){message('Le programme est limité à 160 lignes.','bad');return;}
+   program.push(c);reset('Instruction ajoutée.');
+ },playing).className='blockbtn'+(isIf(c)||['ELSE','REPEAT','END'].includes(c)?' logic':'');
+ if(!program.length){const p=document.createElement('p');p.className='empty';p.textContent='Ajoute une instruction pour commencer.';list.append(p);}
+ let depth=0,activeRow;
+ program.forEach((c,i)=>{
+   if(c==='ELSE'||c==='END')depth=Math.max(0,depth-1);
+   const row=document.createElement('div'),num=document.createElement('span'),label=document.createElement('span');
+   row.className='cmd'+(isIf(c)||['ELSE','REPEAT','END'].includes(c)?' logic':'')+(i===active?(error?' error':' active'):'');
+   row.style.marginLeft=Math.min(depth,5)*11+'px';
+   num.className='num';num.textContent=String(i+1).padStart(2,'0');label.className='cmdname';label.textContent=names[c];row.append(num,label);
+   for(const [text,dir] of [['↑',-1],['↓',1]])addButton(row,text,()=>{
+     const j=i+dir;[program[i],program[j]]=[program[j],program[i]];reset('Programme réorganisé.');
+   },playing||i+dir<0||i+dir>=program.length,dir<0?'Monter cette ligne':'Descendre cette ligne');
+   addButton(row,'×',()=>{program.splice(i,1);reset('Instruction supprimée.');},playing,'Supprimer cette ligne');
+   list.append(row);if(i===active)activeRow=row;
+   if(isIf(c)||c==='REPEAT'||c==='ELSE')depth++;
+ });
+ list.scrollTop=scroll;if(activeRow)activeRow.scrollIntoView({block:'nearest'});
+ for(const id of ['run','step','validate','variant','shuffle'])$(id).disabled=playing;
+}
+function reset(text='Robot revenu au départ.'){
+ clearTimeout(timer);timer=null;playing=false;ops=null;active=-1;error=false;previewError=null;
+ state=initial(level(),level().scenarios[variant]);$('variant').value=String(variant);draw();renderEditor();message(text);
+}
+function loadLevel(i){
+ if(!levels[i])return;
+ idx=i;variant=0;program=[];
+ const l=level(),theme=i<8?'Boutons à bascule':i<16?'Passages variables':i<24?'Passages et portes':i<32?'Portes à plusieurs boutons':'Voyant de mission';
+ $('chapterLabel').textContent=l.world?'MONDE 2 · CENTRE DE CONTRÔLE':'MONDE 1 · ZONE D’ESSAI';
+ $('missionTitle').textContent=theme+' · Mission '+(i+1);
+ $('missionDesc').textContent=i<8?'Appuie uniquement sur les boutons rouges pour ouvrir les portes.':i<16?'Le passage libre peut changer. Le programme doit choisir le bon couloir.':i<24?'Trouve le passage libre et contrôle la porte du couloir choisi.':i<32?'Chaque porte s’ouvre quand tous ses boutons sont verts.':'Observe le voyant : tous les boutons des portes utilisées doivent prendre sa couleur.';
+ $('levelTag').textContent=(i+1)+' / 36';$('totalProgress').textContent='Niveau '+(i+1)+' / 36';
+ $('world0').classList.toggle('active',!l.world);$('world1').classList.toggle('active',!!l.world);
+ $('variant').innerHTML='';
+ l.scenarios.forEach((v,j)=>{const o=document.createElement('option');o.value=j;o.textContent='Configuration '+(j+1);$('variant').append(o);});
+ $('objectives').textContent='Atteindre la sortie dans les '+l.scenarios.length+' configurations.';
+ $('hints').innerHTML='';
+ const hints=i<8?['Repère le bouton devant chaque porte.','Appuyer inverse sa couleur. Un bouton vert doit rester vert.','Place « Appuyer » dans un bloc « Si le bouton est rouge », puis ferme le bloc avant de reprendre le trajet.']:i<16?['Arrête-toi face au croisement et repère la gauche du robot.','Le premier virage dépend du couloir libre.','Utilise « Si le passage est libre à gauche » et « Sinon » pour décrire les deux trajets.']:['Observe le passage et l’état des boutons dans plusieurs configurations.',i<32?'Une porte s’ouvre quand tous ses boutons sont verts.':'Compare chaque bouton avec le voyant de mission, qui peut être rouge ou vert.',i<24?'Dans chaque branche du croisement, vérifie le bouton avant de franchir sa porte.':'À chaque nouveau bouton, pose de nouveau la condition avant d’appuyer.'];
+ hints.forEach((h,j)=>{const d=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('p');s.textContent='Indice '+(j+1);p.textContent=h;d.append(s,p);$('hints').append(d);});
+ $('continueLevel').textContent=i<35?'Passer au niveau '+(i+2):'Dernier niveau';$('continueLevel').disabled=i===35;
+ reset('Observe la configuration, puis programme le robot.');renderLevels();
+}
+function compile(){
+ if(!program.length){message('Ajoute une instruction avant de lancer ton programme.','bad');return null;}
+ try{return parse(program);}
+ catch(e){active=e.line;error=true;renderEditor();message(e.message,'bad');return null;}
+}
+function next(){
+ const previous={x:state.x,y:state.y};
+ const result=tick(level(),state,ops);active=result.line;error=!!result.error;previewError=result.cell??null;
+ const finished=error||state.pc>=ops.length;
+ if(finished||!playing)playing=false;
+ draw(previous);renderEditor();
+ const prefix='Ligne '+(active+1)+' · ';
+ if(finished){
+   ops=null;
+   if(error)message(prefix+result.msg,'bad');
+   else if(goal(level(),state))message(prefix+result.msg+' · Sortie atteinte. Tu peux valider toutes les configurations.','good');
+   else message(prefix+result.msg+' · Programme terminé avant la réussite de la mission.','bad');
+ }else{
+   message(prefix+result.msg);
+   if(playing)timer=setTimeout(next,520);
+ }
+}
+function start(auto){
+ if(playing)return;
+ if(!ops){
+   ops=compile();if(!ops)return;
+   state=initial(level(),level().scenarios[variant]);previewError=null;
+ }
+ playing=auto;next();
+}
+function validate(){
+ if(playing)return;
+ const compiled=compile();if(!compiled)return;
+ const l=level();let failed=0,first;
+ l.scenarios.forEach((v,i)=>{const result=replay(l,v,compiled);if(!result.ok){failed++;first??={i,result};}});
+ ops=null;
+ if(first){
+   const {i,result}=first;variant=i;$('variant').value=String(i);state=result.s;active=result.event.line;error=true;previewError=result.event.cell??null;
+   draw();renderEditor();
+   const why=result.event.error?result.event.msg:'Le programme se termine avant la réussite de la mission.';
+   message((l.scenarios.length-failed)+' / '+l.scenarios.length+' réussies · Configuration '+(i+1)+' · Ligne '+(active+1)+' : '+why,'bad');
+ }else{
+   reset(l.scenarios.length+' / '+l.scenarios.length+' configurations réussies !');
+   message(l.scenarios.length+' / '+l.scenarios.length+' configurations réussies !','good');completed.add(idx);renderLevels();
+   showModal('Mission validée','<p>Le même programme a réussi dans chacune des '+l.scenarios.length+' configurations.</p>',idx===35?'Fermer':'Niveau suivant',()=>{if(idx<35)loadLevel(idx+1);});
+ }
+}
+function intro(){showModal('ROBOT LAB · La station orbitale','<p>Le robot doit atteindre la sortie même quand le terrain ou les boutons changent.</p><ol><li>Observe une configuration et construis un programme.</li><li>Utilise « Pas à pas » pour voir ce que le robot détecte.</li><li>Essaie une autre configuration avec le même programme.</li><li>Clique sur « Valider toutes les configurations » pour terminer la mission.</li></ol>','Commencer');}
+function wire(){
+ $('world0').onclick=()=>loadLevel(0);$('world1').onclick=()=>loadLevel(18);
+ $('continueLevel').onclick=()=>loadLevel(idx+1);
+ $('variant').onchange=()=>{variant=Number($('variant').value);reset('Nouvelle configuration.');};
+ $('shuffle').onclick=()=>{variant=(variant+1+Math.floor(Math.random()*(level().scenarios.length-1)))%level().scenarios.length;reset('Configuration '+(variant+1)+' tirée au hasard.');};
+ $('showPreview').onchange=()=>draw();$('flatWalls').onchange=()=>draw();
+ $('run').onclick=()=>start(true);$('step').onclick=()=>start(false);$('validate').onclick=validate;
+ $('reset').onclick=()=>reset();$('clear').onclick=()=>{program=[];reset('Programme effacé.');};
+ $('help').onclick=intro;
+}
+const ISO_NS='http://www.w3.org/2000/svg', ISO_W=43, ISO_H=23, ISO_MARGIN=64;
+function isoPoint(x,y){return {x:ISO_MARGIN+(x-y+levels[idx].map.length-1)*ISO_W,y:ISO_MARGIN+30+(x+y)*ISO_H};}
+function isoSvg(tag,attrs={},parent){const e=document.createElementNS(ISO_NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(parent)parent.append(e);return e;}
+function isoDiamond(cx,cy){return `${cx},${cy-ISO_H} ${cx+ISO_W},${cy} ${cx},${cy+ISO_H} ${cx-ISO_W},${cy}`;}
+function isoText(parent,x,y,label,size=27){const t=isoSvg('text',{x,y,'text-anchor':'middle','dominant-baseline':'central','font-size':size,'paint-order':'stroke',stroke:'#0b172a','stroke-width':'.8'},parent);t.textContent=label;return t;}
+// Robot dessiné en volumes SVG : tête, buste, bras et jambes en perspective.
+// Aucune image externe ni bibliothèque 3D requise.
+function drawRobot3D(layer, x, y, facing, robot){
+ const g=isoSvg('g',{transform:`translate(${x} ${y})`,'aria-label':'Robot en trois dimensions'},layer);
+ const poly=(points,fill,stroke='#10283b',sw=1.5)=>isoSvg('polygon',{points,fill,stroke,'stroke-width':sw,'stroke-linejoin':'round'},g);
+ const ellipse=(cx,cy,rx,ry,fill,opacity=1)=>isoSvg('ellipse',{cx,cy,rx,ry,fill,opacity},g);
+ const line=(x1,y1,x2,y2,stroke,width=2)=>isoSvg('line',{x1,y1,x2,y2,stroke,'stroke-width':width,'stroke-linecap':'round'},g);
+ // Ombre portée et pieds indépendants, sous le volume principal.
+ ellipse(0,8,24,10,'#061624',.55);
+ poly('-17,-1 -7,-6 -7,5 -17,11','#23435c');poly('7,-6 17,-1 17,11 7,5','#1e384e');
+ poly('-17,-1 -7,-6 1,-2 -8,4','#4d758e');poly('7,-6 17,-1 8,4 -1,-2','#426883');
+ // Buste isométrique : deux faces sombres, une face éclairée et un dessus lumineux.
+ poly('-17,-35 0,-25 0,-5 -17,-15','#2c6689');
+ poly('0,-25 17,-35 17,-15 0,-5','#1d4b69');
+ poly('-17,-35 0,-45 17,-35 0,-25','#62b7cf','#285a77');
+ // Bras mécaniques sur les côtés, avec articulations.
+ poly('-20,-36 -14,-32 -15,-17 -22,-22','#438dae');
+ poly('14,-32 20,-36 22,-22 15,-17','#2e7194');
+ ellipse(-20,-21,4,4,'#e1ac50');ellipse(20,-21,4,4,'#d99b3e');
+ // Tête cubique : son dessus en losange et deux faces latérales.
+ poly('-15,-58 0,-49 0,-32 -15,-41','#70c6dc');
+ poly('0,-49 15,-58 15,-41 0,-32','#3a87a9');
+ poly('-15,-58 0,-67 15,-58 0,-49','#a3e6ee','#367c9f');
+ // Visage et repère arrière : yeux visibles uniquement quand le robot nous fait face.
+ // Le repère se trouve sur la face opposée aux yeux et disparaît dès qu'ils sont visibles.
+ const visor=robot?'#ffc090':'#92fff2';
+ const eye=(ex,ey,r=2.2)=>ellipse(ex,ey,r,r*1.1,visor);
+ const brow=(x1,y1,x2,y2)=>line(x1,y1,x2,y2,visor,1.25);
+ if(facing===1){ // Est : visage à droite, aucun point arrière.
+   poly('1,-46 13,-53 13,-43 1,-36','#102c49','#2b607d',1);
+   eye(5,-44);eye(10,-47);brow(4,-49,11,-53);
+ }else if(facing===2){ // Sud : visage à gauche, aucun point arrière.
+   poly('-13,-53 -1,-46 -1,-36 -13,-43','#102c49','#2b607d',1);
+   eye(-10,-47);eye(-5,-44);brow(-11,-53,-4,-49);
+ }else if(facing===0){ // Nord : arrière visible sur la face sud (gauche).
+   ellipse(-8,-46,3.3,3.3,'#ffdb77');
+   ellipse(-8.6,-46.6,1.05,1.05,'#fff5ce');
+ }else{ // Ouest : arrière visible sur la face est (droite).
+   ellipse(8,-46,3.3,3.3,'#ffdb77');
+   ellipse(7.4,-46.6,1.05,1.05,'#fff5ce');
+ }
+ // Antenne et diode : elles n'indiquent pas la direction.
+ line(0,-65,0,-76,'#b3d5e6',2.4);ellipse(0,-78,4,4,visor);
+
+}
+const colors=['#8af5ff','#ffc090'];
+
+function draw(previous=null){
+ const l=level(),host=$('board'),width=l.map[0].length,height=l.map.length;
+ host.innerHTML='';host.className='board isometric-board';
+ const w=2*ISO_MARGIN+(width+height-2)*ISO_W,h=2*ISO_MARGIN+(width+height-2)*ISO_H+50;
+ const svg=isoSvg('svg',{viewBox:`0 0 ${w} ${h}`,class:'iso-scene','aria-hidden':'true'},host);
+ const floor=isoSvg('g',{},svg),route=isoSvg('g',{},svg),actors=isoSvg('g',{},svg);
+ const point=b=>isoPoint(b.x,b.y);
+ const buttonColors=['#ff7789','#83f7aa'];
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+   const p=isoPoint(x,y),t=tile(l,state,x,y),wall=t==='#',gate=l.gates.find(g=>at(g,x,y)),button=l.devices.findIndex(d=>at(d,x,y));
+   const open=gate&&gateOpen(state,gate);
+   const fill=wall?'#252032':gate?(open?'#285c4c':'#803951'):t==='E'?'#355983':(x+y)%2?'#564279':'#69538e';
+   isoSvg('polygon',{points:`${p.x-ISO_W},${p.y} ${p.x},${p.y+ISO_H} ${p.x+ISO_W},${p.y} ${p.x+ISO_W},${p.y+7} ${p.x},${p.y+ISO_H+7} ${p.x-ISO_W},${p.y+7}`,fill:'#271a39',stroke:'#685087'},floor);
+   isoSvg('polygon',{points:isoDiamond(p.x,p.y),fill,stroke:wall?'#4b435b':t==='E'?'#b4d9ff':'#9a82be','stroke-width':t==='E'?2:1},floor);
+   if(wall){
+     const depth=$('flatWalls').checked?0:8;
+     if(depth)isoSvg('polygon',{points:isoDiamond(p.x,p.y-depth),fill:'#4b3b62',stroke:'#796b91'},floor);
+     isoText(floor,p.x,p.y-depth,'×',16);
+   }else if(gate)isoText(floor,p.x,p.y,open?'Ouverte':'Fermée',13);
+   else if(t==='E')isoText(floor,p.x,p.y,'Sortie',15);
+   else if(button>=0){
+     const color=state.colors[button];
+     isoSvg('circle',{cx:p.x,cy:p.y-5,r:9,fill:buttonColors[color],stroke:'#24192f','stroke-width':2},floor);
+     isoText(floor,p.x,p.y+9,color?'Vert':'Rouge',11);
+   }
+ }
+ if($('showPreview').checked){
+   try{
+     replay(l,l.scenarios[variant],parse(program),(from,s,event)=>{
+       if(event.error){if(l.map[event.cell.y]?.[event.cell.x]){const p=point(event.cell);isoText(route,p.x,p.y,'❌',18);}return;}
+       const p=point(from),q=point(s),attrs={fill:'none',stroke:'#fff','stroke-width':2,'stroke-linecap':'round',opacity:.8};
+       if(from.x!==s.x||from.y!==s.y)isoSvg('line',{x1:p.x,y1:p.y,x2:q.x,y2:q.y,...attrs},route);
+       else if(from.dir!==s.dir){
+         const tip=d=>{const t=point(adjacent(from,d));return `${p.x+(t.x-p.x)*.24},${p.y+(t.y-p.y)*.24}`;};
+         isoSvg('polyline',{points:`${tip(from.dir)} ${p.x},${p.y} ${tip(s.dir)}`,...attrs},route);
+       }
+     });
+   }catch{/* Le lancement indique les blocs qui restent à fermer. */}
+ }
+ if(previewError&&l.map[previewError.y]?.[previewError.x]){
+   const p=point(previewError);isoText(route,p.x,p.y,'❌',19);
+ }
+ const p=point(state);
+ if(previous&&(previous.x!==state.x||previous.y!==state.y)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const old=point(previous);
+   isoSvg('animateTransform',{attributeName:'transform',type:'translate',from:`${old.x-p.x} ${old.y-p.y}`,to:'0 0',dur:'.22s'},actors);
+ }
+ drawRobot3D(actors,p.x,p.y,state.dir,0);
+ const front=adjacent(state),button=l.devices.findIndex(b=>at(b,front.x,front.y));
+ const door=l.gates.find(g=>at(g,front.x,front.y));
+ $('facingStat').textContent='Regard : '+DIRN[state.dir];
+ $('stepsStat').textContent='Étapes : '+state.steps;
+ $('energyStat').textContent=l.advanced?'Voyant de mission : '+(state.target?'VERT':'ROUGE'):'';
+ $('sensor').textContent=button>=0?'Bouton devant : '+(state.colors[button]?'vert':'rouge'):door?'Porte devant : '+(gateOpen(state,door)?'ouverte':'fermée'):'';
+ host.setAttribute('aria-label','Plan isométrique · Robot orienté vers '+DIRN[state.dir]);
+}
+function renderLevels(){for(let w=0;w<2;w++){let el=$('levels'+w);el.innerHTML='';levels.forEach((l,i)=>{if(l.world!==w)return;let b=document.createElement('button');b.type='button';b.className='level-button'+(i===idx?' current':'')+(completed.has(i)?' complete':'');b.textContent=(completed.has(i)?'✓ ':'')+(i+1);b.title=l.title;b.disabled=false;b.onclick=()=>loadLevel(i);el.append(b)});} }
+function showModal(title,content,button,cb){$('modalTitle').textContent=title;$('modalContent').innerHTML=content;$('modalClose').textContent=button||'Fermer';$('modal').classList.remove('hidden');$('modalClose').onclick=()=>{$('modal').classList.add('hidden');if(cb)cb();};}
+
+wire();loadLevel(0);intro();
+})();
+</script>
+</body>
+</html>
